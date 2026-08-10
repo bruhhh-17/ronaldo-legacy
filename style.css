@@ -955,3 +955,215 @@ body {
 * {
     max-width: 100%;
 }
+
+
+/* ==========================================
+   EXTRA MOBILE CARD FIX
+========================================== */
+
+@media (max-width: 500px) {
+
+    /* General cards */
+    .stat-card,
+    .club-card,
+    .achievement-number,
+    .trophy-card,
+    .record-card,
+    .international-card > div {
+        padding: 22px 15px;
+    }
+
+    /* Career cards */
+    .club-card {
+        min-height: auto;
+    }
+
+    .club-card h3 {
+        font-size: 23px;
+    }
+
+    .club-card p {
+        font-size: 15px;
+        margin-bottom: 18px;
+    }
+
+    /* Number cards */
+    .stat-card strong,
+    .achievement-number strong,
+    .record-card strong {
+        font-size: 38px;
+    }
+
+    /* Trophy cards */
+    .trophy-card h3 {
+        font-size: 23px;
+        margin-bottom: 18px;
+    }
+
+    .trophy-card ul {
+        line-height: 1.7;
+    }
+
+    /* Moment cards */
+    .moment-card {
+        width: 100%;
+    }
+
+    .moment-placeholder {
+        height: 190px;
+    }
+
+    .moment-content {
+        padding: 20px;
+    }
+
+    .moment-content h3 {
+        font-size: 23px;
+    }
+
+    /* World Cup section */
+    .world-cup-section {
+        padding: 35px 15px;
+    }
+
+    /* Club details */
+    .club-details {
+        min-height: auto;
+        padding: 25px 18px;
+    }
+
+    .club-details h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* ==========================================
+   FINAL MOBILE SIZE FIX
+========================================== */
+
+@media (max-width: 500px) {
+
+    /* Smaller page spacing */
+    .career-page,
+    .achievements-page,
+    .moments-page {
+        padding: 45px 15px;
+    }
+
+    /* Smaller headings */
+    .career-page > h1,
+    .achievements-page > h1,
+    .moments-page > h1 {
+        font-size: 34px;
+    }
+
+    .career-overview h2,
+    .career-section h2,
+    .achievement-section h2,
+    .moments-section h2 {
+        font-size: 27px;
+        margin-bottom: 25px;
+    }
+
+    /* Make cards more compact */
+    .stat-card,
+    .achievement-number,
+    .record-card {
+        padding: 18px 10px;
+    }
+
+    .stat-card strong,
+    .achievement-number strong,
+    .record-card strong {
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .stat-card span,
+    .achievement-number span,
+    .record-card span {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    /* Club cards */
+    .club-card {
+        padding: 20px;
+        min-height: 0;
+    }
+
+    .club-card h3 {
+        font-size: 21px;
+    }
+
+    .club-card p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* Trophy cards */
+    .trophy-card {
+        padding: 20px;
+    }
+
+    .trophy-card h3 {
+        font-size: 21px;
+    }
+
+    .trophy-card ul {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Stats inside club details */
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stats-grid > div {
+        padding: 16px 8px;
+    }
+
+    .stats-grid strong {
+        font-size: 25px;
+    }
+
+    .stats-grid span {
+        font-size: 10px;
+    }
+
+    /* World Cup cards */
+    .world-cups {
+        gap: 8px;
+    }
+
+    .world-cups > div {
+        padding: 15px 5px;
+    }
+
+    .world-cups strong {
+        font-size: 16px;
+    }
+
+    .world-cups span {
+        font-size: 19px;
+    }
+
+    /* Moment cards */
+    .moment-placeholder {
+        height: 160px;
+    }
+
+    .moment-content {
+        padding: 17px;
+    }
+
+    .moment-content h3 {
+        font-size: 21px;
+    }
+
+    .moment-content p {
+        font-size: 14px;
+    }
+}
