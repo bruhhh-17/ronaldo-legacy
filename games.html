@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play Ronaldo games: penalty shootout, quiz, memory game, guess the club and club trading cards.">
+    <title>Ronaldo | Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>CR7</h2>
+
+        <div>
+
+            <a href="index.html">Home</a>
+
+            <a href="career.html">Career</a>
+
+            <a href="achievements.html">Achievements</a>
+
+            <a href="portugal.html">Portugal</a>
+
+            <a href="statistics.html">Statistics</a>
+
+            <a href="games.html" class="active">Games</a>
+
+            <a href="moments.html">Moments</a>
+
+        </div>
+
+    </nav>
+
+    <main>
+        <section class="achievements-page">
+
+            <p class="section-label">PLAY</p>
+
+            <h1>RONALDO<br>GAMES</h1>
+
+            <p class="intro">
+                Take penalties, test your CR7 knowledge, match the photos
+                and flip the club cards.
+            </p>
+
+            <div class="game-tabs" role="tablist" aria-label="Choose a game">
+                <button class="filter-btn game-tab active" role="tab" data-tab="penalty">PENALTIES</button>
+                <button class="filter-btn game-tab" role="tab" data-tab="quiz">QUIZ</button>
+                <button class="filter-btn game-tab" role="tab" data-tab="memory">MEMORY</button>
+                <button class="filter-btn game-tab" role="tab" data-tab="guess">GUESS THE CLUB</button>
+                <button class="filter-btn game-tab" role="tab" data-tab="cards">CLUB CARDS</button>
+            </div>
+
+            <!-- PENALTY SHOOTOUT -->
+            <section id="penalty" class="game-panel">
+                <h2>PENALTY SHOOTOUT</h2>
+                <p class="game-hint">Five penalties. Click or tap where you want to shoot, or use the buttons.</p>
+
+                <div class="game-hud">
+                    <span>GOALS<strong id="pen-score">0</strong></span>
+                    <span>KICK<strong id="pen-kick">0/5</strong></span>
+                    <span>BEST<strong id="pen-best">0</strong></span>
+                </div>
+
+                <canvas id="pen-canvas" aria-label="Penalty shootout game. Click in the goal to shoot."></canvas>
+
+                <div class="pen-quick">
+                    <button class="filter-btn" data-shot="left">LEFT CORNER</button>
+                    <button class="filter-btn" data-shot="mid">CENTRE</button>
+                    <button class="filter-btn" data-shot="right">RIGHT CORNER</button>
+                </div>
+
+                <p id="pen-msg" class="pen-msg" aria-live="polite"></p>
+                <button id="pen-restart" class="game-btn" hidden>PLAY AGAIN</button>
+            </section>
+
+            <!-- QUIZ -->
+            <section id="quiz" class="game-panel" hidden>
+                <h2>CR7 QUIZ</h2>
+                <p class="game-hint">Ten questions on his career.</p>
+                <div id="quiz-box"></div>
+            </section>
+
+            <!-- MEMORY -->
+            <section id="memory" class="game-panel" hidden>
+                <h2>MEMORY MATCH</h2>
+                <p class="game-hint">Find the matching pairs in as few moves as you can.</p>
+                <div class="game-hud">
+                    <span>MOVES<strong id="mem-moves">0</strong></span>
+                    <span>BEST<strong id="mem-best">–</strong></span>
+                </div>
+                <div id="memory-grid" class="mem-grid"></div>
+                <p id="mem-msg" class="pen-msg good" aria-live="polite"></p>
+                <button id="mem-restart" class="game-btn">NEW GAME</button>
+            </section>
+
+            <!-- GUESS THE CLUB -->
+            <section id="guess" class="game-panel" hidden>
+                <h2>GUESS THE CLUB</h2>
+                <p class="game-hint">Which club is Ronaldo playing for in each photo?</p>
+                <div id="guess-box"></div>
+            </section>
+
+            <!-- CLUB CARDS -->
+            <section id="cards" class="game-panel" hidden>
+                <h2>CLUB CARDS</h2>
+                <p class="game-hint">Tap a card to flip it and see his numbers at that club.</p>
+                <div id="cards-grid" class="flip-grid"></div>
+            </section>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="games.js"></script>
+
+</body>
+
+</html>

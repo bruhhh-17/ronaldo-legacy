@@ -172,8 +172,21 @@ if (ratioBox) {
 const totalGoalsEl = document.getElementById("total-club-goals");
 if (totalGoalsEl) {
     const all = Object.values(CLUBS);
-    totalGoalsEl.textContent = all.reduce((s, c) => s + c.goals, 0);
-    document.getElementById("total-club-apps").textContent = all.reduce((s, c) => s + c.apps, 0);
+    // the count-up animation at the bottom of this file reads data-count
+    totalGoalsEl.dataset.count = all.reduce((s, c) => s + c.goals, 0);
+    document.getElementById("total-club-apps").dataset.count = all.reduce((s, c) => s + c.apps, 0);
+}
+
+const timelineBox = document.getElementById("career-timeline");
+if (timelineBox) {
+    timelineBox.innerHTML = Object.values(CLUBS).map(c => `
+        <div class="timeline-item">
+            <strong>${c.years.slice(0, 4)}</strong>
+            <div>
+                <h3>${c.name}</h3>
+                <p>${c.years} · ${c.apps} appearances · ${c.goals} goals</p>
+            </div>
+        </div>`).join("");
 }
 
 
@@ -395,4 +408,39 @@ function openLightbox(src, poster, title) {
     box.addEventListener("click", e => { if (e.target === box || e.target.classList.contains("lightbox-close")) close(); });
     document.addEventListener("keydown", onKey);
     box.querySelector(".lightbox-close").focus();
+}
+
+// ==========================================
+// COUNT-UP NUMBERS
+// Any element with data-count="123" counts up from 0
+// the first time it scrolls into view.
+// ==========================================
+
+function countUp(el) {
+    const target = +el.dataset.count;
+    const t0 = performance.now();
+    const tick = now => {
+        const p = Math.min(1, (now - t0) / 1400);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+}
+
+const counters = document.querySelectorAll("[data-count]");
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (counters.length) {
+    if ("IntersectionObserver" in window && !reduceMotion) {
+        const countObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                countUp(entry.target);
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.4 });
+        counters.forEach(c => countObserver.observe(c));
+    } else {
+        counters.forEach(c => { c.textContent = c.dataset.count; });
+    }
 }
