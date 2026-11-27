@@ -1,591 +1,398 @@
-function showClub(club) {
+// ==========================================
+// CLUB DATA
+// Edit a club here and every page that uses it updates.
+// Leave assists/minutes out (or null) to hide those boxes.
+// ==========================================
 
+const CLUBS = {
+    sporting: {
+        name: "Sporting CP", years: "2002–2003", short: "Sporting",
+        apps: 33, goals: 5,
+        trophies: ["1× Portuguese Super Cup"],
+        transfer: "Ronaldo left Sporting CP in 2003 and joined Manchester United.",
+        fee: "£12.24 million",
+        joined: "Ronaldo developed through Sporting CP's youth academy before making his senior-team debut.",
+        left: "After impressing against Manchester United, Ronaldo earned a move to the English club in 2003."
+    },
+    manchester1: {
+        name: "Manchester United", years: "2003–2009", short: "Man Utd (1st)",
+        apps: 292, goals: 118,
+        trophies: ["3× Premier League", "1× FA Cup", "2× League Cup", "1× UEFA Champions League", "1× FIFA Club World Cup", "2× Community Shield"],
+        transfer: "Ronaldo joined Manchester United from Sporting CP in 2003.",
+        fee: "£12.24 million",
+        joined: "Manchester United manager Sir Alex Ferguson was impressed by Ronaldo's performance against United and wanted to bring the young Portuguese winger to Old Trafford.",
+        left: "After becoming one of the world's best players, Ronaldo moved to Real Madrid in 2009 for a new chapter in his career."
+    },
+    madrid: {
+        name: "Real Madrid", years: "2009–2018", short: "Real Madrid",
+        apps: 438, goals: 451,
+        trophies: ["4× UEFA Champions League", "2× La Liga", "2× Copa del Rey", "2× Spanish Super Cup", "3× UEFA Super Cup", "3× FIFA Club World Cup"],
+        transfer: "Ronaldo joined Real Madrid from Manchester United in 2009.",
+        fee: "£80 million",
+        joined: "Real Madrid gave Ronaldo the opportunity to play for one of the biggest clubs in football and compete for major trophies.",
+        left: "After nine seasons in Madrid, Ronaldo left Real Madrid in 2018 and moved to Juventus for a new challenge in Italian football."
+    },
+    juventus: {
+        name: "Juventus", years: "2018–2021", short: "Juventus",
+        apps: 134, goals: 101,
+        trophies: ["2× Serie A", "1× Coppa Italia", "2× Italian Super Cup"],
+        transfer: "Ronaldo joined Juventus in 2018 after leaving Real Madrid.",
+        fee: "€100 million",
+        joined: "Ronaldo wanted a new challenge and the chance to compete for major trophies in Italian football.",
+        left: "After three seasons in Turin, Ronaldo returned to Manchester United in 2021."
+    },
+    manchester2: {
+        name: "Manchester United", years: "2021–2022", short: "Man Utd (2nd)",
+        apps: 54, goals: 27,
+        trophies: ["No major team trophy"],
+        transfer: "Ronaldo returned to Manchester United from Juventus in 2021.",
+        fee: "€15 million initial fee",
+        joined: "Ronaldo returned to the club where he had developed into a global superstar, reuniting with Manchester United and its supporters.",
+        left: "Ronaldo left Manchester United in November 2022 after the two sides mutually agreed to end his contract."
+    },
+    alnassr: {
+        name: "Al-Nassr", years: "2023–Present", short: "Al-Nassr",
+        apps: 148, goals: 129,
+        trophies: ["1× Arab Club Champions Cup — 2023", "1× Roshn Saudi League — 2025–26"],
+        transfer: "Ronaldo joined Al-Nassr after leaving Manchester United in December 2022.",
+        fee: "Free transfer",
+        extra: {
+            title: "📊 2025–26 SEASON",
+            paragraphs: [
+                "<strong>Saudi Pro League:</strong> 30 appearances and 28 goals.",
+                "Al-Nassr finished the season as Saudi Arabian champions, ending a seven-year wait for the league title.",
+                "Ronaldo scored twice in the final match against Damac as Al-Nassr won 4–1 and secured the title."
+            ]
+        },
+        joined: "Ronaldo began a new chapter of his career in Saudi Arabia after leaving Manchester United.",
+        leftTitle: "🚪 CURRENT STATUS",
+        left: "Ronaldo remains an Al-Nassr player and the club enters the new season as the reigning Saudi Arabian champions."
+    }
+};
+
+
+// ==========================================
+// SMALL HELPERS
+// ==========================================
+
+// Marks the page as "JS is running" so CSS can safely
+// hide cards for the scroll-reveal animation.
+document.documentElement.classList.add("js");
+
+const statBox = (value, label) =>
+    `<div><strong>${value}</strong><span>${label}</span></div>`;
+
+const section = (title, body) =>
+    `<div class="club-section"><h3>${title}</h3>${body}</div>`;
+
+
+// ==========================================
+// CAREER PAGE — CLUB DETAILS
+// ==========================================
+
+function showClub(key) {
     const details = document.getElementById("club-details");
-
-
-    // ==========================================
-    // SPORTING CP
-    // ==========================================
-
-    if (club === "sporting") {
-
-        details.innerHTML = `
-            <h2>Sporting CP</h2>
-            <p class="club-years">2002–2003</p>
-
-            <div class="stats-grid">
-
-                <div>
-                    <strong>33</strong>
-                    <span>Appearances</span>
-                </div>
-
-                <div>
-                    <strong>5</strong>
-                    <span>Goals</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Assists</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Minutes</span>
-                </div>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🏆 TROPHIES</h3>
-
-                <ul>
-                    <li>1× Portuguese Super Cup</li>
-                </ul>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>💰 TRANSFER</h3>
-
-                <p>
-                    Ronaldo left Sporting CP in 2003 and joined
-                    Manchester United.
-                </p>
-
-                <p>
-                    <strong>Reported transfer fee:</strong>
-                    £12.24 million
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>📖 WHY HE JOINED</h3>
-
-                <p>
-                    Ronaldo developed through Sporting CP's youth
-                    academy before making his senior-team debut.
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🚪 WHY HE LEFT</h3>
-
-                <p>
-                    After impressing against Manchester United,
-                    Ronaldo earned a move to the English club in 2003.
-                </p>
-
-            </div>
-        `;
-    }
-
-
-    // ==========================================
-    // MANCHESTER UNITED — FIRST SPELL
-    // ==========================================
-
-    if (club === "manchester1") {
-
-        details.innerHTML = `
-            <h2>Manchester United</h2>
-            <p class="club-years">2003–2009</p>
-
-            <div class="stats-grid">
-
-                <div>
-                    <strong>292</strong>
-                    <span>Appearances</span>
-                </div>
-
-                <div>
-                    <strong>118</strong>
-                    <span>Goals</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Assists</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Minutes</span>
-                </div>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🏆 TROPHIES</h3>
-
-                <ul>
-                    <li>3× Premier League</li>
-                    <li>1× FA Cup</li>
-                    <li>2× League Cup</li>
-                    <li>1× UEFA Champions League</li>
-                    <li>1× FIFA Club World Cup</li>
-                    <li>2× Community Shield</li>
-                </ul>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>💰 TRANSFER</h3>
-
-                <p>
-                    Ronaldo joined Manchester United from
-                    Sporting CP in 2003.
-                </p>
-
-                <p>
-                    <strong>Reported transfer fee:</strong>
-                    £12.24 million
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>📖 WHY HE JOINED</h3>
-
-                <p>
-                    Manchester United manager Sir Alex Ferguson
-                    was impressed by Ronaldo's performance against
-                    United and wanted to bring the young Portuguese
-                    winger to Old Trafford.
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🚪 WHY HE LEFT</h3>
-
-                <p>
-                    After becoming one of the world's best players,
-                    Ronaldo moved to Real Madrid in 2009 for a new
-                    chapter in his career.
-                </p>
-
-            </div>
-        `;
-    }
-
-
-    // ==========================================
-    // REAL MADRID
-    // ==========================================
-
-    if (club === "madrid") {
-
-        details.innerHTML = `
-            <h2>Real Madrid</h2>
-            <p class="club-years">2009–2018</p>
-
-            <div class="stats-grid">
-
-                <div>
-                    <strong>438</strong>
-                    <span>Appearances</span>
-                </div>
-
-                <div>
-                    <strong>451</strong>
-                    <span>Goals</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Assists</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Minutes</span>
-                </div>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🏆 TROPHIES</h3>
-
-                <ul>
-                    <li>4× UEFA Champions League</li>
-                    <li>2× La Liga</li>
-                    <li>2× Copa del Rey</li>
-                    <li>2× Spanish Super Cup</li>
-                    <li>3× UEFA Super Cup</li>
-                    <li>3× FIFA Club World Cup</li>
-                </ul>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>💰 TRANSFER</h3>
-
-                <p>
-                    Ronaldo joined Real Madrid from
-                    Manchester United in 2009.
-                </p>
-
-                <p>
-                    <strong>Reported transfer fee:</strong>
-                    £80 million
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>📖 WHY HE JOINED</h3>
-
-                <p>
-                    Real Madrid gave Ronaldo the opportunity to
-                    play for one of the biggest clubs in football
-                    and compete for major trophies.
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🚪 WHY HE LEFT</h3>
-
-                <p>
-                    After nine seasons in Madrid, Ronaldo left
-                    Real Madrid in 2018 and moved to Juventus
-                    for a new challenge in Italian football.
-                </p>
-
-            </div>
-        `;
-    }
-
-
-    // ==========================================
-    // JUVENTUS
-    // ==========================================
-
-    if (club === "juventus") {
-
-        details.innerHTML = `
-            <h2>Juventus</h2>
-            <p class="club-years">2018–2021</p>
-
-            <div class="stats-grid">
-
-                <div>
-                    <strong>134</strong>
-                    <span>Appearances</span>
-                </div>
-
-                <div>
-                    <strong>101</strong>
-                    <span>Goals</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Assists</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Minutes</span>
-                </div>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🏆 TROPHIES</h3>
-
-                <ul>
-                    <li>2× Serie A</li>
-                    <li>1× Coppa Italia</li>
-                    <li>2× Italian Super Cup</li>
-                </ul>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>💰 TRANSFER</h3>
-
-                <p>
-                    Ronaldo joined Juventus in 2018 after leaving
-                    Real Madrid.
-                </p>
-
-                <p>
-                    <strong>Reported transfer fee:</strong>
-                    €100 million
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>📖 WHY HE JOINED</h3>
-
-                <p>
-                    Ronaldo wanted a new challenge and the chance
-                    to compete for major trophies in Italian football.
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🚪 WHY HE LEFT</h3>
-
-                <p>
-                    After three seasons in Turin, Ronaldo returned
-                    to Manchester United in 2021.
-                </p>
-
-            </div>
-        `;
-    }
-
-
-    // ==========================================
-    // MANCHESTER UNITED — SECOND SPELL
-    // ==========================================
-
-    if (club === "manchester2") {
-
-        details.innerHTML = `
-            <h2>Manchester United</h2>
-            <p class="club-years">2021–2022</p>
-
-            <div class="stats-grid">
-
-                <div>
-                    <strong>54</strong>
-                    <span>Appearances</span>
-                </div>
-
-                <div>
-                    <strong>27</strong>
-                    <span>Goals</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Assists</span>
-                </div>
-
-                <div>
-                    <strong>—</strong>
-                    <span>Minutes</span>
-                </div>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🏆 TROPHIES</h3>
-
-                <ul>
-                    <li>No major team trophy</li>
-                </ul>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>💰 TRANSFER</h3>
-
-                <p>
-                    Ronaldo returned to Manchester United from
-                    Juventus in 2021.
-                </p>
-
-                <p>
-                    <strong>Reported transfer fee:</strong>
-                    €15 million initial fee
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>📖 WHY HE JOINED</h3>
-
-                <p>
-                    Ronaldo returned to the club where he had
-                    developed into a global superstar, reuniting
-                    with Manchester United and its supporters.
-                </p>
-
-            </div>
-
-
-            <div class="club-section">
-
-                <h3>🚪 WHY HE LEFT</h3>
-
-                <p>
-                    Ronaldo left Manchester United in November 2022
-                    after the two sides mutually agreed to end his
-                    contract.
-                </p>
-
-            </div>
-        `;
-    }
-
-
-    // ==========================================
-    // AL-NASSR
-    // ==========================================
-
-   
-
-   if (club === "alnassr") {
+    const c = CLUBS[key];
+    if (!details || !c) return;
+
+    const stats = [
+        statBox(c.apps, "Appearances"),
+        statBox(c.goals, "Goals"),
+        statBox((c.goals / c.apps).toFixed(2), "Goals per game"),
+        c.assists != null ? statBox(c.assists, "Assists") : "",
+        c.minutes != null ? statBox(c.minutes, "Minutes") : ""
+    ].join("");
 
     details.innerHTML = `
-        <h2>Al-Nassr</h2>
-        <p class="club-years">2023–Present</p>
+        <h2>${c.name}</h2>
+        <p class="club-years">${c.years}</p>
 
-        <div class="stats-grid">
+        <div class="stats-grid">${stats}</div>
 
-            <div>
-                <strong>148</strong>
-                <span>Appearances</span>
-            </div>
+        ${section("🏆 TROPHIES", `<ul>${c.trophies.map(t => `<li>${t}</li>`).join("")}</ul>`)}
 
-            <div>
-                <strong>129</strong>
-                <span>Goals</span>
-            </div>
+        ${section("💰 TRANSFER", `
+            <p>${c.transfer}</p>
+            <p><strong>${c.fee === "Free transfer" ? "Transfer fee:" : "Reported transfer fee:"}</strong> ${c.fee}</p>`)}
 
-            <div>
-                <strong>—</strong>
-                <span>Assists</span>
-            </div>
+        ${c.extra ? section(c.extra.title, c.extra.paragraphs.map(p => `<p>${p}</p>`).join("")) : ""}
 
-            <div>
-                <strong>—</strong>
-                <span>Minutes</span>
-            </div>
+        ${section("📖 WHY HE JOINED", `<p>${c.joined}</p>`)}
 
-        </div>
-
-
-        <div class="club-section">
-
-            <h3>🏆 TROPHIES</h3>
-
-            <ul>
-                <li>1× Arab Club Champions Cup — 2023</li>
-                <li>1× Roshn Saudi League — 2025–26</li>
-            </ul>
-
-        </div>
-
-
-        <div class="club-section">
-
-            <h3>💰 TRANSFER</h3>
-
-            <p>
-                Ronaldo joined Al-Nassr after leaving Manchester
-                United in December 2022.
-            </p>
-
-            <p>
-                <strong>Transfer fee:</strong>
-                Free transfer
-            </p>
-
-        </div>
-
-
-        <div class="club-section">
-
-            <h3>📊 2025–26 SEASON</h3>
-
-            <p>
-                <strong>Saudi Pro League:</strong>
-                30 appearances and 28 goals.
-            </p>
-
-            <p>
-                Al-Nassr finished the season as Saudi Arabian
-                champions, ending a seven-year wait for the league
-                title.
-            </p>
-
-            <p>
-                Ronaldo scored twice in the final match against
-                Damac as Al-Nassr won 4–1 and secured the title.
-            </p>
-
-        </div>
-
-
-        <div class="club-section">
-
-            <h3>📖 WHY HE JOINED</h3>
-
-            <p>
-                Ronaldo began a new chapter of his career in Saudi
-                Arabia after leaving Manchester United.
-            </p>
-
-        </div>
-
-
-        <div class="club-section">
-
-            <h3>🚪 CURRENT STATUS</h3>
-
-            <p>
-                Ronaldo remains an Al-Nassr player and the club
-                enters the new season as the reigning Saudi
-                Arabian champions.
-            </p>
-
-        </div>
+        ${section(c.leftTitle || "🚪 WHY HE LEFT", `<p>${c.left}</p>`)}
     `;
 
+    // restart the fade-in animation
+    details.style.animation = "none";
+    void details.offsetWidth;
+    details.style.animation = "";
+
+    setTimeout(() => details.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
 }
-setTimeout(() => {
-    details.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+
+
+// ==========================================
+// STATISTICS PAGE — BAR CHARTS (built from CLUBS)
+// ==========================================
+
+function buildBars(containerId, field) {
+    const box = document.getElementById(containerId);
+    if (!box) return;
+
+    const keys = Object.keys(CLUBS);
+    const max = Math.max(...keys.map(k => CLUBS[k][field]));
+
+    box.innerHTML = keys.map(k => {
+        const v = CLUBS[k][field];
+        return `
+            <div class="bar-row">
+                <span class="bar-label">${CLUBS[k].short}</span>
+                <div class="bar-track">
+                    <div class="bar-fill" data-width="${(v / max * 100).toFixed(1)}"></div>
+                </div>
+                <span class="bar-value">${v}</span>
+            </div>`;
+    }).join("");
+}
+
+buildBars("goals-chart", "goals");
+buildBars("apps-chart", "apps");
+
+const ratioBox = document.getElementById("ratio-table");
+if (ratioBox) {
+    ratioBox.innerHTML = Object.keys(CLUBS).map(k => {
+        const c = CLUBS[k];
+        return `<div class="ratio-row">
+            <span>${c.name} <small>${c.years}</small></span>
+            <strong>${(c.goals / c.apps).toFixed(2)}</strong>
+        </div>`;
+    }).join("");
+}
+
+const totalGoalsEl = document.getElementById("total-club-goals");
+if (totalGoalsEl) {
+    const all = Object.values(CLUBS);
+    totalGoalsEl.textContent = all.reduce((s, c) => s + c.goals, 0);
+    document.getElementById("total-club-apps").textContent = all.reduce((s, c) => s + c.apps, 0);
+}
+
+
+// ==========================================
+// SCROLL REVEAL
+// Adds "is-visible" to cards the first time they scroll
+// into view; style.css handles the fade/slide.
+// ==========================================
+
+const revealSelectors = [
+    ".stat-card", ".club-card", ".achievement-number", ".trophy-card",
+    ".record-card", ".moment-card", ".international-card > div",
+    ".award-row", ".bar-row", ".ratio-row", ".timeline-item"
+];
+
+const revealTargets = document.querySelectorAll(revealSelectors.join(", "));
+
+if (revealTargets.length && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            // grow any bar inside/at this element
+            const fill = entry.target.querySelector(".bar-fill");
+            if (fill) fill.style.width = fill.dataset.width + "%";
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: 0.15 });
+
+    revealTargets.forEach(el => revealObserver.observe(el));
+} else {
+    revealTargets.forEach(el => {
+        el.classList.add("is-visible");
+        const fill = el.querySelector(".bar-fill");
+        if (fill) fill.style.width = fill.dataset.width + "%";
     });
-}, 100);
+}
+
+
+// ==========================================
+// MOMENTS PAGE — YOUR VIDEO LIST
+//
+// Quick way: just write the file name (with or without .mp4):
+//     "VID_20261111_225437_080",
+//
+// Later, when you want a title / team / year, swap that line for:
+//     { file: "VID_20261111_225437_080", team: "madrid", title: "Bicycle kick", year: 2018 },
+//
+//   team:  sporting | manchester | madrid | juventus | alnassr | portugal
+//   (team, title and year are all optional)
+//
+// The page builds the cards by itself. A file that isn't in the
+// "videos" folder (or can't be played) is skipped, and filter
+// buttons only appear once you've given clips a team.
+// ==========================================
+
+const TEAMS = {
+    sporting:   "Sporting CP",
+    manchester: "Man United",
+    madrid:     "Real Madrid",
+    juventus:   "Juventus",
+    alnassr:    "Al-Nassr",
+    portugal:   "Portugal"
+};
+
+const VIDEOS = [
+    "VID_20261111_225437_080",
+    "VID_20261111_225440_596",
+    "VID_20261111_225443_110",
+    "VID_20261111_225444_496",
+    "VID_20261111_225448_278",
+    "VID_20261111_225504_159",
+    "VID_20261111_225506_714",
+    "VID_20261111_225509_525",
+    "VID_20261111_225511_949",
+    "VID_20261111_225514_757",
+    "VID_20261111_225517_991",
+    "VID_20261111_225520_047",
+    "VID_20261111_225524_013",
+    "VID_20261111_225527_310",
+    "VID_20261111_225529_996",
+    "VID_20261111_225544_592",
+    "VID_20261111_230620_657",
+    "VID_20261111_230625_761",
+    "VID_20261111_230629_458",
+    "VID_20261111_230632_495",
+    "VID_20261111_230635_502",
+    "VID_20261111_230638_661",
+    "VID_20261111_230641_582",
+    "VID_20261111_230643_765",
+    "VID_20261111_230647_444",
+    "VID_20261111_230656_396"
+];
+
+
+// ==========================================
+// MOMENTS PAGE — BUILD CARDS, FILTERS
+// ==========================================
+
+const clipGrid = document.getElementById("clip-grid");
+
+if (clipGrid) {
+
+    const filterBox = document.getElementById("clip-filters");
+    const emptyMsg  = document.getElementById("clip-empty");
+    const loaded    = {};          // team -> number of clips that really exist
+    let   total     = 0;
+    let   failed    = 0;
+
+    function buildFilters() {
+        const teams = Object.keys(TEAMS).filter(t => loaded[t]);
+
+        // no clip has a team yet -> no filter buttons
+        if (!teams.length) { filterBox.innerHTML = ""; return; }
+
+        filterBox.innerHTML =
+            `<button class="filter-btn active" data-filter="all">ALL (${total})</button>` +
+            teams.map(t => `<button class="filter-btn" data-filter="${t}">${TEAMS[t].toUpperCase()} (${loaded[t]})</button>`).join("");
+
+        const buttons = filterBox.querySelectorAll(".filter-btn");
+        buttons.forEach(btn => btn.addEventListener("click", () => {
+            buttons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const team = btn.dataset.filter;
+            clipGrid.querySelectorAll(".clip-card[data-ready]").forEach(card => {
+                card.hidden = !(team === "all" || card.dataset.team === team);
+            });
+        }));
+    }
+
+    VIDEOS.forEach(entry => {
+        const v = typeof entry === "string" ? { file: entry } : entry;
+
+        const card = document.createElement("article");
+        card.className = "clip-card";
+        card.dataset.team = v.team || "";
+        card.hidden = true;                       // stays hidden until the file is found
+
+        const hasInfo = v.title || v.year;
+        card.innerHTML = `
+            <div class="clip-media" role="button" tabindex="0" aria-label="Play ${v.title || "clip"} full screen">
+                <video muted loop playsinline preload="metadata"></video>
+                <span class="clip-team" ${v.team ? "" : "hidden"}>${(TEAMS[v.team] || v.team || "").toUpperCase()}</span>
+            </div>
+            <div class="clip-info" ${hasInfo ? "" : "hidden"}>
+                ${v.year ? `<span class="moment-year">${v.year}</span>` : ""}
+                ${v.title ? `<h3>${v.title}</h3>` : ""}
+            </div>`;
+
+        const media = card.querySelector(".clip-media");
+        const video = card.querySelector("video");
+
+        // No extension written? Try .mp4, then .mov, then .webm.
+        const exts = /\.[a-z0-9]{2,4}$/i.test(v.file) ? [""] : [".mp4", ".mov", ".webm"];
+        let tryIndex = 0;
+        let currentSrc = "";
+
+        const load = () => {
+            currentSrc = `videos/${v.file}${exts[tryIndex]}`;
+            video.src = `${currentSrc}#t=0.5`;    // "#t=0.5" = show a frame as the thumbnail
+        };
+
+        video.addEventListener("loadedmetadata", () => {
+            card.hidden = false;
+            card.dataset.ready = "1";
+            if (v.team) loaded[v.team] = (loaded[v.team] || 0) + 1;
+            total++;
+            if (emptyMsg) emptyMsg.hidden = true;
+            buildFilters();
+        });
+
+        // missing / unplayable file -> try the next extension, else drop the card
+        video.addEventListener("error", () => {
+            tryIndex++;
+            if (tryIndex < exts.length) { load(); return; }
+
+            // MediaError codes: 3 = can't decode, 4 = file missing OR format/codec not supported
+            console.warn("Clip failed:", v.file, "error code:", video.error && video.error.code);
+            card.remove();
+            failed++;
+            if (failed === VIDEOS.length && emptyMsg) {
+                emptyMsg.textContent = "NONE OF THE CLIPS COULD LOAD — OPEN THIS PAGE IN CHROME OR EDGE (VIA LIVE SERVER) AND CHECK THE CONSOLE (F12)";
+            }
+        });
+
+        media.addEventListener("mouseenter", () => video.play().catch(() => {}));
+        media.addEventListener("mouseleave", () => { video.pause(); video.currentTime = 0.5; });
+
+        const open = () => openLightbox(currentSrc, "", v.title);
+        media.addEventListener("click", open);
+        media.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+
+        load();
+        clipGrid.appendChild(card);
+    });
+}
+
+// Lightbox
+function openLightbox(src, poster, title) {
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML = `
+        <button class="lightbox-close" aria-label="Close video">✕</button>
+        <video controls autoplay playsinline ${poster ? `poster="${poster}"` : ""} src="${src}" aria-label="${title || "Moment video"}"></video>`;
+    document.body.appendChild(box);
+    document.body.style.overflow = "hidden";
+
+    const close = () => {
+        box.remove();
+        document.body.style.overflow = "";
+        document.removeEventListener("keydown", onKey);
+    };
+    const onKey = e => { if (e.key === "Escape") close(); };
+
+    box.addEventListener("click", e => { if (e.target === box || e.target.classList.contains("lightbox-close")) close(); });
+    document.addEventListener("keydown", onKey);
+    box.querySelector(".lightbox-close").focus();
 }

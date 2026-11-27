@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cristiano Ronaldo career statistics by club: goals, appearances and goals per game.">
+    <title>Ronaldo | Statistics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>CR7</h2>
+
+        <div>
+
+            <a href="index.html">Home</a>
+
+            <a href="career.html">Career</a>
+
+            <a href="achievements.html">Achievements</a>
+
+            <a href="portugal.html">Portugal</a>
+
+            <a href="statistics.html" class="active">Statistics</a>
+
+            <a href="moments.html">Moments</a>
+
+        </div>
+
+    </nav>
+
+    <main>
+        <section class="achievements-page">
+
+            <p class="section-label">THE NUMBERS</p>
+
+            <h1>CRISTIANO RONALDO'S<br>STATISTICS</h1>
+
+            <p class="intro">
+                Goals, appearances and scoring rate at every club,
+                all drawn from the same data as the Career page.
+            </p>
+
+            <section class="achievement-overview">
+                <div class="achievement-number"><strong id="total-club-goals">–</strong><span>CLUB GOALS</span></div>
+                <div class="achievement-number"><strong id="total-club-apps">–</strong><span>CLUB APPEARANCES</span></div>
+                <div class="achievement-number"><strong>6</strong><span>CLUBS</span></div>
+                <div class="achievement-number"><strong>146</strong><span>INTERNATIONAL GOALS</span></div>
+            </section>
+
+            <section class="achievement-section">
+                <p class="section-label">GOALS</p>
+                <h2>GOALS PER CLUB</h2>
+                <div id="goals-chart" class="bar-chart" aria-label="Goals per club"></div>
+            </section>
+
+            <section class="achievement-section">
+                <p class="section-label">APPEARANCES</p>
+                <h2>APPEARANCES PER CLUB</h2>
+                <div id="apps-chart" class="bar-chart" aria-label="Appearances per club"></div>
+            </section>
+
+            <section class="achievement-section">
+                <p class="section-label">SCORING RATE</p>
+                <h2>GOALS PER GAME</h2>
+                <div id="ratio-table" class="ratio-table"></div>
+            </section>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
