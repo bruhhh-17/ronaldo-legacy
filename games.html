@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Play Ronaldo games: penalty shootout, quiz, memory game, guess the club and club trading cards.">
     <title>Ronaldo | Games</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ronaldo | Games">
+    <meta property="og:description" content="Play Ronaldo games: penalty shootout, quiz, memory game, guess the club and club trading cards.">
+    <meta property="og:image" content="https://bruhhh-17.github.io/ronaldo-legacy/images/ronaldo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#111111">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -26,6 +33,8 @@
             <a href="portugal.html">Portugal</a>
 
             <a href="statistics.html">Statistics</a>
+
+            <a href="trophies.html">Trophies</a>
 
             <a href="games.html" class="active">Games</a>
 
@@ -66,6 +75,14 @@
                     <span>BEST<strong id="pen-best">0</strong></span>
                 </div>
 
+                <div class="pen-opts">
+                    <span>DIFFICULTY</span>
+                    <button class="filter-btn diff" data-diff="easy">EASY</button>
+                    <button class="filter-btn diff active" data-diff="normal">NORMAL</button>
+                    <button class="filter-btn diff" data-diff="hard">HARD</button>
+                    <button class="filter-btn" id="pen-sound" aria-pressed="true">SOUND: ON</button>
+                </div>
+
                 <canvas id="pen-canvas" aria-label="Penalty shootout game. Click in the goal to shoot."></canvas>
 
                 <div class="pen-quick">
@@ -76,6 +93,7 @@
 
                 <p id="pen-msg" class="pen-msg" aria-live="polite"></p>
                 <button id="pen-restart" class="game-btn" hidden>PLAY AGAIN</button>
+                <button id="pen-share" class="game-btn game-btn-alt" hidden>SHARE RESULT</button>
             </section>
 
             <!-- QUIZ -->

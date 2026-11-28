@@ -12,6 +12,18 @@
         }
         return a;
     };
+    // copy / share a result
+    async function shareText(text, btn) {
+        const url = location.href.split("#")[0];
+        try { if (navigator.share) { await navigator.share({ text, url }); return; } }
+        catch (e) { if (e && e.name === "AbortError") return; }
+        try {
+            await navigator.clipboard.writeText(text + " " + url);
+            const old = btn.textContent; btn.textContent = "COPIED!";
+            setTimeout(() => { btn.textContent = old; }, 1600);
+        } catch (e) { window.prompt("Copy your result:", text + " " + url); }
+    }
+
     // best scores are remembered in this browser only
     const store = {
         get(k) { try { return +localStorage.getItem("cr7_" + k) || 0; } catch (e) { return 0; } },
@@ -103,8 +115,12 @@
                 <p class="big-score">${score}/${list.length}</p>
                 <p class="quiz-q">${label}</p>
                 <p class="quiz-explain">Best score: ${Math.max(prev, score)}/${list.length}</p>
-                <button class="game-btn quiz-again">PLAY AGAIN</button>`;
+                <button class="game-btn quiz-again">PLAY AGAIN</button>
+                <button class="game-btn game-btn-alt quiz-share">SHARE RESULT</button>`;
             $(".quiz-again", box).addEventListener("click", start);
+            const sb = $(".quiz-share", box);
+            sb.addEventListener("click", () => shareText(
+                `I scored ${score}/${list.length} in the CR7 ${bestKey === "quiz" ? "quiz" : "guess-the-club game"}! Can you beat me?`, sb));
         }
 
         start();
@@ -238,14 +254,44 @@
         const goal = { x: 150, y: 80, w: 500, h: 220 };
         const KEEPER_Y = goal.y + goal.h - 75;
         const scoreEl = $("#pen-score"), kickEl = $("#pen-kick"), bestEl = $("#pen-best");
-        const msgEl = $("#pen-msg"), restartBtn = $("#pen-restart");
+        const msgEl = $("#pen-msg"), restartBtn = $("#pen-restart"), shareBtn = $("#pen-share");
 
-        let st, anim, mouse = null;
+        const DIFF = { easy: 0.8, normal: 1, hard: 1.2 };     // keeper reach
+        const LEARN = { easy: 0, normal: 0.3, hard: 0.55 };   // how much the keeper studies your habits
+        let st, anim, mouse = null, hist = [0, 0, 0], diff = "normal";
+
+        // little sound effects made in the browser (no audio files needed)
+        const sfx = (() => {
+            let ac = null, on = true;
+            const ctx = () => {
+                if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { /* no audio */ } }
+                if (ac && ac.state === "suspended") ac.resume();
+                return ac;
+            };
+            const tone = (f1, f2, dur, type, vol, delay = 0) => {
+                if (!on) return;
+                const a = ctx(); if (!a) return;
+                const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+                o.type = type;
+                o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+                g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+                o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur);
+            };
+            return {
+                toggle() { on = !on; return on; },
+                kick() { tone(160, 50, 0.14, "sine", 0.3); },
+                goal() { [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 0.22, "triangle", 0.14, i * 0.09)); },
+                save() { tone(220, 90, 0.25, "square", 0.1); },
+                miss() { tone(330, 120, 0.35, "sawtooth", 0.08); }
+            };
+        })();
 
         function reset() {
             st = { kick: 0, score: 0, busy: false, over: false };
             anim = null;
+            hist = [0, 0, 0];
             restartBtn.hidden = true;
+            shareBtn.hidden = true;
             setMsg("Take your first shot!");
             hud();
         }
@@ -269,27 +315,35 @@
 
             const onTarget = tx > goal.x + 8 && tx < goal.x + goal.w - 8 && ty > goal.y + 8;
 
-            // keeper guesses left / middle / right
+            // keeper guesses left / middle / right, and learns which side you favour
+            const side = tx < goal.x + goal.w / 3 ? 0 : tx > goal.x + goal.w * 2 / 3 ? 2 : 1;
             const zones = [goal.x + 100, W / 2, goal.x + goal.w - 100];
-            const r = Math.random();
-            const zx = r < 0.38 ? zones[0] : r < 0.62 ? zones[1] : zones[2];
+            const base = [0.38, 0.24, 0.38];
+            const n = hist[0] + hist[1] + hist[2];
+            const L = n >= 2 ? LEARN[diff] : 0;
+            const wts = base.map((b, i) => b * (1 - L) + (hist[i] / (n || 1)) * L);
+            hist[side]++;
+            let r = Math.random(), zi = 0;
+            while (zi < 2 && r > wts[zi]) { r -= wts[zi]; zi++; }
+            const zx = zones[zi];
             const kx = zx + (Math.random() * 50 - 25);
             const ky = 150 + Math.random() * 115;
 
             // top corners are harder to reach
             const corner = (tx < goal.x + 90 || tx > goal.x + goal.w - 90) && ty < goal.y + 90;
-            const rx = corner ? 75 : 90, ry = corner ? 85 : 95;
+            const rx = (corner ? 75 : 90) * DIFF[diff], ry = (corner ? 85 : 95) * DIFF[diff];
             const saved = onTarget && (((tx - kx) / rx) ** 2 + ((ty - ky) / ry) ** 2 < 1);
 
             anim = { t0: performance.now(), tx, ty, kx, ky };
+            sfx.kick();
             st.kick++;
             hud();
             setMsg("");
 
             setTimeout(() => {
-                if (onTarget && !saved) { st.score++; setMsg("GOAL! SIUUU!", "good"); }
-                else if (saved) setMsg("SAVED!", "bad");
-                else setMsg(ty <= goal.y + 8 ? "OVER THE BAR!" : "WIDE!", "bad");
+                if (onTarget && !saved) { st.score++; setMsg("GOAL! SIUUU!", "good"); sfx.goal(); }
+                else if (saved) { setMsg("SAVED!", "bad"); sfx.save(); }
+                else { setMsg(ty <= goal.y + 8 ? "OVER THE BAR!" : "WIDE!", "bad"); sfx.miss(); }
                 hud();
 
                 setTimeout(() => {
@@ -306,6 +360,7 @@
             hud();
             setMsg("FULL TIME: " + st.score + "/" + TOTAL, st.score >= 3 ? "good" : "bad");
             restartBtn.hidden = false;
+            shareBtn.hidden = false;
             restartBtn.focus();
         }
 
@@ -326,6 +381,22 @@
         document.querySelectorAll("[data-shot]").forEach(b =>
             b.addEventListener("click", () => shoot(...QUICK[b.dataset.shot])));
         restartBtn.addEventListener("click", reset);
+        shareBtn.addEventListener("click", () =>
+            shareText(`I scored ${st.score}/${TOTAL} in the CR7 penalty shootout on ${diff} difficulty! Can you beat me?`, shareBtn));
+
+        document.querySelectorAll(".diff").forEach(b => b.addEventListener("click", () => {
+            if (st.busy) return;
+            diff = b.dataset.diff;
+            document.querySelectorAll(".diff").forEach(x => x.classList.toggle("active", x === b));
+            if (st.kick > 0) reset();            // new difficulty = fresh shootout
+        }));
+
+        const soundBtn = $("#pen-sound");
+        soundBtn.addEventListener("click", () => {
+            const on = sfx.toggle();
+            soundBtn.textContent = "SOUND: " + (on ? "ON" : "OFF");
+            soundBtn.setAttribute("aria-pressed", on);
+        });
 
         // ---------- drawing ----------
         function drawScene() {

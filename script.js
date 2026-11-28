@@ -317,6 +317,55 @@ if (clipGrid) {
         }));
     }
 
+    // ---------- label helper: open moments.html?edit ----------
+    const EDIT = /[?&]edit\b/.test(location.search);
+    const editable = [];
+
+    if (EDIT) {
+        const bar = document.createElement("div");
+        bar.className = "edit-bar";
+        bar.innerHTML = `
+            <p><strong>LABEL MODE.</strong> Pick a team, title and year for each clip, then copy the list into the VIDEOS array in script.js.</p>
+            <button class="game-btn" id="edit-copy">COPY VIDEOS LIST</button>
+            <textarea id="edit-out" readonly rows="8" hidden></textarea>`;
+        clipGrid.before(bar);
+        bar.querySelector("#edit-copy").addEventListener("click", async () => {
+            const lines = editable.filter(x => x.card.dataset.ready).map(({ v }) => {
+                const parts = [`file: "${v.file}"`];
+                if (v.team) parts.push(`team: "${v.team}"`);
+                if (v.title) parts.push(`title: "${String(v.title).replace(/"/g, "'")}"`);
+                if (v.year) parts.push(`year: ${/^\d+$/.test(v.year) ? v.year : `"${v.year}"`}`);
+                return `    { ${parts.join(", ")} },`;
+            }).join("\n");
+            const out = bar.querySelector("#edit-out");
+            out.value = lines; out.hidden = false;
+            try { await navigator.clipboard.writeText(lines); out.placeholder = ""; bar.querySelector("#edit-copy").textContent = "COPIED!"; }
+            catch (e) { out.select(); }
+            setTimeout(() => { bar.querySelector("#edit-copy").textContent = "COPY VIDEOS LIST"; }, 1800);
+        });
+    }
+
+    function addEditor(card, v) {
+        const f = document.createElement("div");
+        f.className = "clip-edit";
+        f.innerHTML = `
+            <select aria-label="Team"><option value="">(no team)</option>${Object.keys(TEAMS).map(t => `<option value="${t}" ${v.team === t ? "selected" : ""}>${TEAMS[t]}</option>`).join("")}</select>
+            <input placeholder="Title" aria-label="Title" value="${v.title || ""}">
+            <input placeholder="Year" aria-label="Year" inputmode="numeric" value="${v.year || ""}">`;
+        const [sel, title, year] = f.querySelectorAll("select, input");
+        sel.addEventListener("change", () => {
+            v.team = sel.value;
+            card.dataset.team = sel.value;
+            const tag = card.querySelector(".clip-team");
+            tag.textContent = (TEAMS[sel.value] || "").toUpperCase();
+            tag.hidden = !sel.value;
+        });
+        title.addEventListener("input", () => { v.title = title.value.trim(); });
+        year.addEventListener("input", () => { v.year = year.value.trim(); });
+        card.appendChild(f);
+        editable.push({ card, v });
+    }
+
     VIDEOS.forEach(entry => {
         const v = typeof entry === "string" ? { file: entry } : entry;
 
@@ -383,18 +432,22 @@ if (clipGrid) {
 
         load();
         clipGrid.appendChild(card);
+        if (EDIT) addEditor(card, v);
     });
 }
 
 // Lightbox
-function openLightbox(src, poster, title) {
+function openLightbox(src, poster, title, isImage) {
     const box = document.createElement("div");
     box.className = "lightbox";
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
+    const media = isImage
+        ? `<img src="${src}" alt="${title || ""}">`
+        : `<video controls autoplay playsinline ${poster ? `poster="${poster}"` : ""} src="${src}" aria-label="${title || "Moment video"}"></video>`;
     box.innerHTML = `
-        <button class="lightbox-close" aria-label="Close video">✕</button>
-        <video controls autoplay playsinline ${poster ? `poster="${poster}"` : ""} src="${src}" aria-label="${title || "Moment video"}"></video>`;
+        <button class="lightbox-close" aria-label="Close">✕</button>
+        ${media}`;
     document.body.appendChild(box);
     document.body.style.overflow = "hidden";
 
@@ -444,3 +497,179 @@ if (counters.length) {
         counters.forEach(c => { c.textContent = c.dataset.count; });
     }
 }
+
+
+// ==========================================
+// NAV: MOBILE MENU + SEARCH
+// ==========================================
+
+const SEARCH_INDEX = [
+    { t: "Home", u: "index.html", k: "legacy hero facts did you know" },
+    { t: "Career", u: "career.html", k: "clubs journey sporting manchester united real madrid juventus al-nassr" },
+    { t: "Achievements", u: "achievements.html", k: "records awards ballon d'or champions league golden shoe" },
+    { t: "Records", u: "achievements.html", k: "record book goals appearances" },
+    { t: "Portugal national team", u: "portugal.html", k: "euro 2016 nations league world cup caps international goals" },
+    { t: "Statistics", u: "statistics.html", k: "goals appearances charts numbers goals per game" },
+    { t: "Career timeline", u: "statistics.html", k: "years journey history" },
+    { t: "Compare clubs", u: "statistics.html#compare", k: "head to head versus stats" },
+    { t: "Trophy cabinet", u: "trophies.html", k: "trophies titles awards ballon d'or premier league la liga serie a" },
+    { t: "Penalty shootout", u: "games.html#penalty", k: "game football goalkeeper shoot" },
+    { t: "CR7 quiz", u: "games.html#quiz", k: "game questions trivia" },
+    { t: "Memory match", u: "games.html#memory", k: "game pairs cards photos" },
+    { t: "Guess the club", u: "games.html#guess", k: "game photos which club" },
+    { t: "Club cards", u: "games.html#cards", k: "flip stats cards" },
+    { t: "Moments: clips", u: "moments.html", k: "videos clips edits tiktok" },
+    { t: "Moments: photo gallery", u: "moments.html#photos", k: "photos pictures images" }
+];
+
+(function navTools() {
+    const nav = document.querySelector("nav");
+    if (!nav) return;
+    const links = nav.querySelector("div");
+
+    const burger = document.createElement("button");
+    burger.className = "nav-toggle";
+    burger.setAttribute("aria-label", "Menu");
+    burger.setAttribute("aria-expanded", "false");
+    burger.innerHTML = "<span></span><span></span><span></span>";
+    nav.insertBefore(burger, links);
+    burger.addEventListener("click", () => {
+        const open = links.classList.toggle("open");
+        burger.classList.toggle("open", open);
+        burger.setAttribute("aria-expanded", open);
+    });
+
+    const sb = document.createElement("button");
+    sb.className = "nav-search";
+    sb.setAttribute("aria-label", "Search the site");
+    sb.textContent = "Search";
+    links.appendChild(sb);
+    sb.addEventListener("click", openSearch);
+
+    document.addEventListener("keydown", e => {
+        const typing = /input|textarea|select/i.test(document.activeElement.tagName);
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+        else if (e.key === "/" && !typing) { e.preventDefault(); openSearch(); }
+    });
+})();
+
+function openSearch() {
+    if (document.querySelector(".search-overlay")) return;
+    const box = document.createElement("div");
+    box.className = "search-overlay";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML = `
+        <div class="search-box">
+            <input type="search" placeholder="Search the site..." aria-label="Search the site" autocomplete="off">
+            <ul class="search-results"></ul>
+        </div>`;
+    document.body.appendChild(box);
+
+    const input = box.querySelector("input");
+    const list = box.querySelector(".search-results");
+    let shown = [], sel = 0;
+
+    function render() {
+        const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        shown = SEARCH_INDEX.filter(p => words.every(w => (p.t + " " + p.k).toLowerCase().includes(w))).slice(0, 8);
+        sel = 0;
+        list.innerHTML = shown.length
+            ? shown.map((p, i) => `<li class="${i === sel ? "sel" : ""}"><a href="${p.u}">${p.t}<small>${p.u.replace(".html", "")}</small></a></li>`).join("")
+            : `<li><a href="#" tabindex="-1">No results<small>Try "goals", "quiz" or "Madrid"</small></a></li>`;
+    }
+    const mark = () => list.querySelectorAll("li").forEach((li, i) => li.classList.toggle("sel", i === sel));
+
+    const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
+    function onKey(e) {
+        if (e.key === "Escape") close();
+        else if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(shown.length - 1, sel + 1); mark(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+        else if (e.key === "Enter" && shown[sel]) { location.href = shown[sel].u; close(); }
+    }
+    document.addEventListener("keydown", onKey);
+    box.addEventListener("click", e => { if (e.target === box) close(); });
+    list.addEventListener("click", e => { if (e.target.closest("a") && !e.target.closest("a[href='#']")) close(); else e.preventDefault(); });
+    input.addEventListener("input", render);
+    render();
+    input.focus();
+}
+
+
+// ==========================================
+// HOME PAGE: "DID YOU KNOW?"
+// ==========================================
+
+const FACTS = [
+    "Ronaldo has won the Champions League with both Manchester United and Real Madrid.",
+    "He has won league titles in England, Spain, Italy and Saudi Arabia.",
+    "He started his professional career at Sporting CP in 2002.",
+    "He scored 451 goals in 438 appearances for Real Madrid.",
+    "Portugal won the European Championship in 2016 with Ronaldo as captain.",
+    "Ronaldo has won the Ballon d'Or five times.",
+    "He has won the UEFA Nations League twice with Portugal, in 2019 and 2025.",
+    "He has been the Champions League top scorer seven times.",
+    "He won the European Golden Shoe four times.",
+    "He has played for six clubs: Sporting, Manchester United, Real Madrid, Juventus, Manchester United again and Al-Nassr."
+];
+
+const factText = document.getElementById("fact-text");
+if (factText) {
+    let last = -1;
+    const nextFact = () => {
+        let i;
+        do { i = Math.floor(Math.random() * FACTS.length); } while (i === last);
+        last = i;
+        factText.textContent = FACTS[i];
+    };
+    nextFact();
+    document.getElementById("fact-next").addEventListener("click", nextFact);
+}
+
+
+// ==========================================
+// STATISTICS PAGE: COMPARE TWO CLUBS
+// ==========================================
+
+(function compareClubs() {
+    const a = document.getElementById("cmp-a"), b = document.getElementById("cmp-b"), out = document.getElementById("cmp-out");
+    if (!a || !b || !out) return;
+
+    const keys = Object.keys(CLUBS);
+    const optionsHtml = keys.map(k => `<option value="${k}">${CLUBS[k].name} (${CLUBS[k].years})</option>`).join("");
+    a.innerHTML = optionsHtml; b.innerHTML = optionsHtml;
+    a.value = "manchester1"; b.value = "madrid";
+
+    function render() {
+        const x = CLUBS[a.value], y = CLUBS[b.value];
+        const rows = [
+            ["APPEARANCES", x.apps, y.apps, v => v],
+            ["GOALS", x.goals, y.goals, v => v],
+            ["GOALS PER GAME", x.goals / x.apps, y.goals / y.apps, v => v.toFixed(2)]
+        ];
+        out.innerHTML = `
+            <div class="cmp-head"><strong>${x.name}</strong><span>${x.years}</span><strong>${y.name}</strong><span>${y.years}</span></div>` +
+            rows.map(([label, p, q, f]) => {
+                const max = Math.max(p, q) || 1;
+                return `<div class="cmp-row">
+                    <span class="cmp-val ${p >= q ? "win" : ""}">${f(p)}</span>
+                    <div class="cmp-mid">
+                        <small>${label}</small>
+                        <div class="cmp-bars"><div class="cmp-l"><i style="width:${(p / max * 100).toFixed(1)}%"></i></div><div class="cmp-r"><i style="width:${(q / max * 100).toFixed(1)}%"></i></div></div>
+                    </div>
+                    <span class="cmp-val ${q >= p ? "win" : ""}">${f(q)}</span>
+                </div>`;
+            }).join("");
+    }
+    a.addEventListener("change", render);
+    b.addEventListener("change", render);
+    render();
+})();
+
+
+// ==========================================
+// MOMENTS PAGE: PHOTO GALLERY
+// ==========================================
+
+document.querySelectorAll(".photo").forEach(p =>
+    p.addEventListener("click", () => openLightbox(p.dataset.src, "", p.dataset.alt, true)));
