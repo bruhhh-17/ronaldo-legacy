@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cristiano Ronaldo career statistics by club: goals, appearances and goals per game.">
+    <title>Ronaldo | Statistics</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ronaldo | Statistics">
+    <meta property="og:description" content="Cristiano Ronaldo career statistics by club: goals, appearances and goals per game.">
+    <meta property="og:image" content="https://bruhhh-17.github.io/ronaldo-legacy/images/ronaldo.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#111111">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+
+        <h2>CR7</h2>
+
+        <div>
+
+            <a href="index.html">Home</a>
+
+            <a href="career.html">Career</a>
+
+            <a href="achievements.html">Achievements</a>
+
+            <a href="portugal.html">Portugal</a>
+
+            <a href="statistics.html" class="active">Statistics</a>
+
+            <a href="trophies.html">Trophies</a>
+
+            <a href="games.html">Games</a>
+
+            <a href="moments.html">Moments</a>
+
+        </div>
+
+    </nav>
+
+    <main>
+        <section class="achievements-page">
+
+            <p class="section-label">THE NUMBERS</p>
+
+            <h1>CRISTIANO RONALDO'S<br>STATISTICS</h1>
+
+            <p class="intro">
+                Goals, appearances and scoring rate at every club,
+                all drawn from the same data as the Career page.
+            </p>
+
+            <section class="achievement-overview">
+                <div class="achievement-number"><strong id="total-club-goals">–</strong><span>CLUB GOALS</span></div>
+                <div class="achievement-number"><strong id="total-club-apps">–</strong><span>CLUB APPEARANCES</span></div>
+                <div class="achievement-number"><strong data-count="6">0</strong><span>CLUBS</span></div>
+                <div class="achievement-number"><strong data-count="146">0</strong><span>INTERNATIONAL GOALS</span></div>
+            </section>
+
+            <section class="achievement-section">
+                <p class="section-label">GOALS</p>
+                <h2>GOALS PER CLUB</h2>
+                <div id="goals-chart" class="bar-chart" aria-label="Goals per club"></div>
+            </section>
+
+            <section class="achievement-section">
+                <p class="section-label">APPEARANCES</p>
+                <h2>APPEARANCES PER CLUB</h2>
+                <div id="apps-chart" class="bar-chart" aria-label="Appearances per club"></div>
+            </section>
+
+            <section class="achievement-section">
+                <p class="section-label">SCORING RATE</p>
+                <h2>GOALS PER GAME</h2>
+                <div id="ratio-table" class="ratio-table"></div>
+            </section>
+
+            <section class="achievement-section" id="compare">
+                <p class="section-label">HEAD TO HEAD</p>
+                <h2>COMPARE CLUBS</h2>
+                <div class="cmp-controls">
+                    <select id="cmp-a" aria-label="First club"></select>
+                    <span>VS</span>
+                    <select id="cmp-b" aria-label="Second club"></select>
+                </div>
+                <div id="cmp-out" class="cmp-out"></div>
+            </section>
+
+            <section class="achievement-section">
+                <p class="section-label">THE JOURNEY</p>
+                <h2>CAREER TIMELINE</h2>
+                <div id="career-timeline" class="timeline"></div>
+            </section>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
