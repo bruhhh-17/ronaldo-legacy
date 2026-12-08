@@ -610,7 +610,12 @@ const FACTS = [
     "He has won the UEFA Nations League twice with Portugal, in 2019 and 2025.",
     "He has been the Champions League top scorer seven times.",
     "He won the European Golden Shoe four times.",
-    "He has played for fiveclubs: Sporting, Manchester United, Real Madrid, Juventus, Manchester United again and Al-Nassr."
+    "He has played for fiveclubs: Sporting, Manchester United, Real Madrid, Juventus, Manchester United again and Al-Nassr.",
+    "In 2026 he became the first man to score at six different World Cups.",
+    "He is Portugal's all-time top scorer at the World Cup, with 11 goals.",
+    "He retired from Portugal in November 2026 with a record 146 goals in 234 appearances.",
+    "He grew up in a modest family in Funchal, Madeira, and left home at 12 to join Sporting's academy.",
+    "As of December 2026 he has 988 career goals and is chasing 1,000.",
 ];
 
 const factText = document.getElementById("fact-text");
@@ -673,3 +678,12 @@ if (factText) {
 
 document.querySelectorAll(".photo").forEach(p =>
     p.addEventListener("click", () => openLightbox(p.dataset.src, "", p.dataset.alt, true)));
+
+    const LAST_UPDATED = "8 December 2026";
+
+(function addUpdateNote() {
+    const note = document.createElement("p");
+    note.className = "site-note";
+    note.textContent = "Stats last updated " + LAST_UPDATED + ". This site does not update live, so numbers are changed by hand.";
+    document.body.appendChild(note);
+})();

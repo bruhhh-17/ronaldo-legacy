@@ -1945,3 +1945,10 @@ body { animation: pagein 0.45s ease; }
     .fact-text { font-size: 21px; }
     .game-btn-alt { margin-left: 0; }
 }
+
+.site-note {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    padding: 30px 20px;
+}
