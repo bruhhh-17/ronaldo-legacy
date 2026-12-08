@@ -131,7 +131,7 @@
         { q: "In which year did Ronaldo first join Manchester United?", a: "2003", w: ["2001", "2005", "2009"], e: "Sir Alex Ferguson signed him from Sporting CP in 2003." },
         { q: "How many Ballon d'Or awards has Ronaldo won?", a: "5", w: ["3", "4", "6"], e: "Five Ballon d'Or awards sit in his trophy cabinet." },
         { q: "How many Champions League titles has he won?", a: "5", w: ["3", "4", "6"], e: "One with Manchester United and four with Real Madrid." },
-        { q: "How many goals did Ronaldo score for Real Madrid?", a: "451", w: ["350", "400", "502"], e: "He scored 451 goals in 438 appearances for Real Madrid." },
+        { q: "How many goals did Ronaldo score for Real Madrid?", a: "450", w: ["350", "400", "502"], e: "He scored 451 goals in 438 appearances for Real Madrid." },
         { q: "In which year did Portugal win the European Championship?", a: "2016", w: ["2004", "2012", "2019"], e: "Portugal lifted the Euro 2016 trophy with Ronaldo as captain." },
         { q: "Which club did Ronaldo join in 2018?", a: "Juventus", w: ["Inter Milan", "AC Milan", "Paris Saint-Germain"], e: "He moved from Real Madrid to Juventus in 2018." },
         { q: "In which year did Portugal win the first UEFA Nations League?", a: "2019", w: ["2016", "2018", "2021"], e: "Portugal won the inaugural Nations League in 2019." },

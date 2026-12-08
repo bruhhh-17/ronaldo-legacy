@@ -25,7 +25,7 @@ const CLUBS = {
     },
     madrid: {
         name: "Real Madrid", years: "2009–2018", short: "Real Madrid",
-        apps: 438, goals: 451,
+        apps: 438, goals: 450,
         trophies: ["4× UEFA Champions League", "2× La Liga", "2× Copa del Rey", "2× Spanish Super Cup", "3× UEFA Super Cup", "3× FIFA Club World Cup"],
         transfer: "Ronaldo joined Real Madrid from Manchester United in 2009.",
         fee: "£80 million",
@@ -52,7 +52,7 @@ const CLUBS = {
     },
     alnassr: {
         name: "Al-Nassr", years: "2023–Present", short: "Al-Nassr",
-        apps: 148, goals: 129,
+        apps: 164, goals: 141,
         trophies: ["1× Arab Club Champions Cup — 2023", "1× Roshn Saudi League — 2025–26"],
         transfer: "Ronaldo joined Al-Nassr after leaving Manchester United in December 2022.",
         fee: "Free transfer",
@@ -66,8 +66,7 @@ const CLUBS = {
         },
         joined: "Ronaldo began a new chapter of his career in Saudi Arabia after leaving Manchester United.",
         leftTitle: "🚪 CURRENT STATUS",
-        left: "Ronaldo remains an Al-Nassr player and the club enters the new season as the reigning Saudi Arabian champions."
-    }
+        left: "As of December 2026 he is still at Al-Nassr and has scored 141 goals for the club.",}
 };
 
 
@@ -601,16 +600,17 @@ function openSearch() {
 // ==========================================
 
 const FACTS = [
+    "He retired from Portugal in November 2026 after 234 caps and 146 goals.",
     "Ronaldo has won the Champions League with both Manchester United and Real Madrid.",
     "He has won league titles in England, Spain, Italy and Saudi Arabia.",
     "He started his professional career at Sporting CP in 2002.",
-    "He scored 451 goals in 438 appearances for Real Madrid.",
+    "He scored 450 goals in 438 appearances for Real Madrid.",
     "Portugal won the European Championship in 2016 with Ronaldo as captain.",
     "Ronaldo has won the Ballon d'Or five times.",
     "He has won the UEFA Nations League twice with Portugal, in 2019 and 2025.",
     "He has been the Champions League top scorer seven times.",
     "He won the European Golden Shoe four times.",
-    "He has played for six clubs: Sporting, Manchester United, Real Madrid, Juventus, Manchester United again and Al-Nassr."
+    "He has played for fiveclubs: Sporting, Manchester United, Real Madrid, Juventus, Manchester United again and Al-Nassr."
 ];
 
 const factText = document.getElementById("fact-text");
